@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Portfolio</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f7f7f7; }
+        .container { max-width: 900px; margin: auto; }
+        a { text-decoration: none; color: #0073e6; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>My Portfolio</h1>
+        <nav>
+            <a href="/api/backend/">Backend Projects</a> |
+            <a href="/api/db-designing/">DB Designing Projects</a>
+        </nav>
+        <hr>
+    </header>
+    
+    {% block content %}
+    {% endblock %}
+</div>
+</body>
+</html>

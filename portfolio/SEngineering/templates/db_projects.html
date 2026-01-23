@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>DB Designing Projects</h2>
+
+{% for project in projects %}
+    <div style="border:1px solid #ccc; padding:15px; margin-bottom:20px; background:#fff;">
+        <h3>{{ project.title }}</h3>
+        {% if project.images.all %}
+            <div>
+                {% for img in project.images.all %}
+                    <img src="{{ img.image.url }}" alt="Project Image"
+                         style="width:100%; max-width:400px; margin:10px 0;">
+                {% endfor %}
+            </div>
+        {% endif %}
+        <p>{{ project.description }}</p>
+        <p>
+        {% if project.github_link %}
+            <a href="{{ project.github_link }}" target="_blank">🔗 GitHub</a>
+        {% endif %}
+        {% if project.linkedin_link %}
+            | <a href="{{ project.linkedin_link }}" target="_blank">🔗 LinkedIn</a>
+        {% endif %}
+        </p>
+    </div>
+{% empty %}
+    <p>No DB projects added yet.</p>
+{% endfor %}
+
+{% endblock %}
